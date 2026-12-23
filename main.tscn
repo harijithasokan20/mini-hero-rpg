@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://ur5nxsh03drp"]
+
+[ext_resource type="PackedScene" uid="uid://cmeovt7gj1iao" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cxsh7tw3wawc0" path="res://Background.png" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b26yc1q6nh0w6" path="res://enemy.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://756gik823rpk" path="res://enemy.gd" id="4_1bvp3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.8980392, 0.22352941, 0.20784314, 1)
+
+[node name="Main" type="Node2D" unique_id=1813034948]
+
+[node name="Player" parent="." unique_id=1936416299 instance=ExtResource("1_ig7tw")]
+y_sort_enabled = true
+position = Vector2(546, 347)
+scale = Vector2(0.5, 0.5)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1560639933]
+z_index = -1
+y_sort_enabled = true
+position = Vector2(633, 362)
+texture = ExtResource("2_0xm2m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=446016215]
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=608139471]
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 230.0
+offset_bottom = 57.0
+theme_override_styles/background = SubResource("StyleBoxFlat_1bvp3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h2yge")
+value = 100.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="CanvasLayer/ProgressBar" unique_id=817844206]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HP: 100/100"
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id=1736309911]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.5
+offset_top = -11.5
+offset_right = 59.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(1, 0.07648498, 0.016761601, 1)
+theme_override_font_sizes/font_size = 40
+text = "GAME OVER!!!!!!"
+
+[node name="RestartButton" type="Button" parent="CanvasLayer" unique_id=1924816599]
+visible = false
+offset_right = 8.0
+offset_bottom = 8.0
+text = "RESTART"
+
+[node name="Enemy" parent="." unique_id=1766148738 instance=ExtResource("3_h2yge")]
+position = Vector2(750, 250)
+script = ExtResource("4_1bvp3")
+
+[editable path="Enemy"]
